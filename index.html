@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maria Vitória Silveira Soares | Ganhando o Mundo</title>
+    <!-- =====================================================
+         CSS
+    ====================================================== -->
+    <style>
+/* ==============================
+           CORES
+        ============================== */
+        :root { --vermelho: #e63946; --vermelho-escuro: #b91c2b; --azul: #073b8c; --azul-escuro: #031b4e; --azul-claro: #2196f3; --amarelo: #ffd166; --verde: #06d6a0; --roxo: #8338ec; --rosa: #ff4d8d; --branco: #ffffff; --cinza: #f4f8fc; --texto: #1e293b; --texto-claro: #64748b;
+        }
+        /* ==============================
+           RESET
+        ============================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth;
+        }
+        body { font-family:
+"Segoe UI", Arial, Helvetica, sans-serif; color: var(--texto); background: var(--cinza); line-height: 1.7;
+        }
+        img { display: block; max-width: 100%;
+        }
+        a { text-decoration: none;
+        }
+        .container { width: 90%; max-width: 1180px; margin: auto;
+        }
+        /* ==============================
+           MENU
+        ============================== */
+        header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background:
+linear-gradient( 90deg, #031b4e, #073b8c, #e63946 ); box-shadow:
+0 5px 25px rgba(0,0,0,.25);
+        }
+        .navbar { max-width: 1200px; margin: auto; padding: 13px 25px; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+        }
+        .logo { color: white; font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px;
+        }
+        .logo span { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background:
+linear-gradient( 135deg, var(--vermelho), var(--rosa) ); color: white;
+        }
+        .menu { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; justify-content: center;
+        }
+        .menu a { color: white; font-size: 14px; font-weight: 700; transition: .3s;
+        }
+        .menu a:hover { color: var(--amarelo);
+        }
+        /* ==============================
+           HERO
+        ============================== */
+        .hero { min-height: 100vh; padding:
+120px 20px 80px; display: grid; place-items: center; text-align: center; color: white; position: relative; overflow: hidden; background:
+linear-gradient( 135deg, rgba(3,27,78,.72), rgba(7,59,140,.55), rgba(230,57,70,.52) ), url("imagens/hero-canada.jpg") center/cover;
+        }
+        .hero::after { content: ""; position: absolute; inset: 0; background:
+linear-gradient( 180deg, transparent 60%, rgba(3,27,78,.65) );
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 900px;
+        }
+        .flags { font-size: 42px; margin-bottom: 15px;
+        }
+        .tag { display: inline-block; padding:
+8px 20px; border-radius: 30px; background:
+linear-gradient( 90deg, var(--vermelho), var(--rosa) ); font-size: 12px; font-weight: 900; letter-spacing: 3px;
+        }
+        .hero h1 { font-size:
+clamp(45px,7vw,82px); line-height: 1; margin:
+25px 0 18px; text-shadow:
+0 5px 25px rgba(0,0,0,.35);
+        }
+        .hero h1 span { background:
+linear-gradient( 90deg, #ffd166, #ff9f1c, #ffffff ); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero h2 { font-size:
+clamp(22px,4vw,34px); font-weight: 500; margin-bottom: 18px;
+        }
+        .hero p { max-width: 720px; margin: auto; font-size: 18px; color:
+rgba(255,255,255,.92);
+        }
+        .btn { display: inline-block; margin-top: 32px; padding:
+15px 32px; border-radius: 50px; background:
+linear-gradient( 90deg, #ffb703, #ffd166 ); color: #071d49; font-weight: 900; box-shadow:
+0 10px 30px rgba(255,183,3,.35); transition: .3s;
+        }
+        .btn:hover { transform:
+translateY(-5px) scale(1.03);
+        }
+        /* ==============================
+           SEÇÕES
+        ============================== */
+        section { padding:
+95px 20px;
+        }
+        .titulo { text-align: center; max-width: 850px; margin:
+0 auto 55px;
+        }
+        .titulo span { color: var(--vermelho); font-size: 12px; font-weight: 900; letter-spacing: 3px;
+        }
+        .titulo h2 { color:
+var(--azul-escuro); font-size:
+clamp(30px,5vw,46px); line-height: 1.2; margin-top: 8px;
+        }
+        .titulo p { color:
+var(--texto-claro); margin-top: 14px;
+        }
+        .claro h2, .claro p, .claro span { color: white;
+        }
+        /* ==============================
+           SOBRE
+        ============================== */
+        .sobre { background:
+linear-gradient( 180deg, #ffffff, #eef6ff );
+        }
+        .sobre-grid { display: grid; grid-template-columns:
+1fr 1fr; gap: 65px; align-items: center;
+        }
+        .foto-principal { position: relative;
+        }
+        .foto-principal img { width: 100%; height: 540px; object-fit: cover; border-radius: 28px; border: 6px solid white; box-shadow:
+0 20px 50px rgba(0,0,0,.18);
+        }
+        .foto-legenda { position: absolute; left: 22px; right: 22px; bottom: 22px; padding: 14px; border-radius: 14px; color: white; text-align: center; font-weight: 800; background:
+linear-gradient( 90deg, rgba(7,59,140,.94), rgba(230,57,70,.94) );
+        }
+        .sobre-texto h3 { font-size: 32px; color:
+var(--azul); line-height: 1.2; margin-bottom: 20px;
+        }
+        .sobre-texto p { color:
+var(--texto-claro); margin-bottom: 16px;
+        }
+        .sobre-texto strong { color:
+var(--vermelho);
+        }
+        .destaques { display: flex; gap: 15px; margin-top: 28px;
+        }
+        .destaques div { flex: 1; text-align: center; padding: 18px 10px; background: white; border-radius: 15px; box-shadow:
+0 8px 25px rgba(0,0,0,.07); font-weight: 700;
+        }
+        .destaques div:nth-child(1) { border-bottom:
+5px solid var(--vermelho);
+        }
+        .destaques div:nth-child(2) { border-bottom:
+5px solid var(--azul-claro);
+        }
+        .destaques div:nth-child(3) { border-bottom:
+5px solid var(--verde);
+        }
+        .destaques strong { display: block; font-size: 28px;
+        }
+        /* ==============================
+           GANHANDO O MUNDO
+        ============================== */
+        .programa { background:
+linear-gradient( 135deg, #031b4e, #073b8c 52%, #2196f3 );
+        }
+        .cards { display: grid; grid-template-columns:
+repeat(4,1fr); gap: 20px;
+        }
+        .card { padding:
+32px 23px; border-radius: 22px; color: white; text-align: center; background:
+rgba(255,255,255,.12); border:
+1px solid rgba(255,255,255,.2); backdrop-filter:
+blur(10px); transition: .35s;
+        }
+        .card:hover { transform:
+translateY(-10px); background:
+rgba(255,255,255,.20);
+        }
+        .card:nth-child(1) { border-top:
+5px solid var(--vermelho);
+        }
+        .card:nth-child(2) { border-top:
+5px solid var(--amarelo);
+        }
+        .card:nth-child(3) { border-top:
+5px solid var(--verde);
+        }
+        .card:nth-child(4) { border-top:
+5px solid var(--rosa);
+        }
+        .icone { font-size: 46px; margin-bottom: 16px;
+        }
+        .card h3 { margin-bottom: 10px;
+        }
+        .card p { color:
+rgba(255,255,255,.8); font-size: 14px;
+        }
+        /* ==============================
+           EXPERIÊNCIAS
+        ============================== */
+        .experiencia { background: white;
+        }
+        .timeline { position: relative; max-width: 900px; margin: auto;
+        }
+        .timeline::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 5px; border-radius: 10px; background:
+linear-gradient( var(--vermelho), var(--azul-claro), var(--verde), var(--amarelo) ); transform:
+translateX(-50%);
+        }
+        .timeline-item { width: 50%; padding:
+20px 40px; position: relative;
+        }
+        .timeline-item:nth-child(odd) { left: 0; text-align: right;
+        }
+        .timeline-item:nth-child(even) { left: 50%;
+        }
+        .timeline-icon { position: absolute; top: 25px; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background:
+linear-gradient( 135deg, var(--vermelho), var(--rosa) ); color: white; font-size: 21px; border: 4px solid white; box-shadow:
+0 5px 20px rgba(230,57,70,.35); z-index: 5;
+        }
+        .timeline-item:nth-child(odd)
+        .timeline-icon { right: -25px;
+        }
+        .timeline-item:nth-child(even)
+        .timeline-icon { left: -25px;
+        }
+        .timeline-content { padding: 26px; border-radius: 20px; background:
+linear-gradient( 135deg, #fff, #f2f7ff ); box-shadow:
+0 10px 30px rgba(0,0,0,.07); border-left:
+5px solid var(--azul-claro);
+        }
+        .timeline-item:nth-child(even)
+        .timeline-content { border-left: 0; border-right:
+5px solid var(--vermelho);
+        }
+        .timeline-content h3 { color:
+var(--azul); font-size: 22px; margin-bottom: 8px;
+        }
+        .timeline-content p { color:
+var(--texto-claro);
+        }
+        /* ==============================
+           CANADÁ
+        ============================== */
+        .canada { color: white; background:
+linear-gradient( 135deg, rgba(3,27,78,.94), rgba(230,57,70,.88) ), url("imagens/paisagem-lago.jpg") center/cover fixed;
+        }
+        .canada-grid { display: grid; grid-template-columns:
+repeat(2,1fr); gap: 22px;
+        }
+        .canada-card { padding: 32px; border-radius: 22px; background:
+rgba(255,255,255,.12); border:
+1px solid rgba(255,255,255,.25); backdrop-filter:
+blur(10px); transition: .3s;
+        }
+        .canada-card:hover { transform:
+scale(1.025); background:
+rgba(255,255,255,.19);
+        }
+        .canada-card span { display: inline-grid; place-items: center; width: 45px; height: 45px; border-radius: 50%; background:
+var(--amarelo); color:
+var(--azul); font-weight: 900;
+        }
+        .canada-card h3 { font-size: 25px; margin:
+14px 0 8px;
+        }
+        .canada-card p { color:
+rgba(255,255,255,.84);
+        }
+        /* ==============================
+           MURAL
+        ============================== */
+        .mural { background:
+linear-gradient( 135deg, #fff7e0, #ffffff );
+        }
+        .mural-grid { display: grid; grid-template-columns:
+1fr 1fr; gap: 45px; align-items: center;
+        }
+        .mural img { width: 100%; border-radius: 25px; box-shadow:
+0 15px 40px rgba(0,0,0,.14);
+        }
+        .mural-text h3 { color:
+var(--azul); font-size: 30px; margin-bottom: 15px;
+        }
+        .mural-text p { color:
+var(--texto-claro); margin-bottom: 15px;
+        }
+        /* ==============================
+           APRENDIZADOS
+        ============================== */
+        .aprendizados { background:
+linear-gradient( 135deg, #f8fbff, #e9f4ff );
+        }
+        .aprendizado-grid { display: grid; grid-template-columns:
+repeat(4,1fr); gap: 20px;
+        }
+        .aprendizado { padding:
+32px 24px; border-radius: 22px; background: white; box-shadow:
+0 10px 30px rgba(0,0,0,.07); transition: .3s; position: relative; overflow: hidden;
+        }
+        .aprendizado::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 6px; background:
+linear-gradient( 90deg, var(--vermelho), var(--azul-claro) );
+        }
+        .aprendizado:hover { transform:
+translateY(-8px);
+        }
+        .numero { color:
+var(--vermelho); font-weight: 900;
+        }
+        .aprendizado h3 { color:
+var(--azul); font-size: 23px; margin:
+12px 0;
+        }
+        .aprendizado p { color:
+var(--texto-claro); font-size: 14px;
+        }
+        /* ==============================
+           GALERIA
+        ============================== */
+        .galeria { background: white;
+        }
+        .galeria-grid { display: grid; grid-template-columns:
+repeat(4,1fr); gap: 18px;
+        }
+        .foto { height: 300px; position: relative; overflow: hidden; border-radius: 20px; box-shadow:
+0 10px 25px rgba(0,0,0,.12);
+        }
+        .foto.grande { grid-column:
+span 2;
+        }
+        .foto img { width: 100%; height: 100%; object-fit: cover; transition: .6s;
+        }
+        .foto:hover img { transform:
+scale(1.09);
+        }
+        .overlay { position: absolute; left: 0; right: 0; bottom: 0; padding:
+45px 18px 18px; color: white; font-weight: 800; background:
+linear-gradient( transparent, rgba(3,27,78,.92) );
+        }
+        /* ==============================
+           DEPOIMENTO
+        ============================== */
+        .depoimento { color: white; text-align: center; background:
+linear-gradient( 135deg, var(--vermelho), var(--rosa), var(--roxo) );
+        }
+        .aspas { font:
+120px Georgia,serif; height: 70px; line-height: 100px; opacity: .4;
+        }
+        .depoimento blockquote { max-width: 850px; margin:
+20px auto; font-size:
+clamp(22px,4vw,34px); line-height: 1.4;
+        }
+        .depoimento p { font-weight: 800; margin-top: 20px;
+        }
+        /* ==============================
+           INSTITUTO
+        ============================== */
+        .instituto { background:
+linear-gradient( 135deg, #fff, #e9f4ff );
+        }
+        .instituto-box { max-width: 900px; margin: auto; padding:
+55px 40px; text-align: center; border-radius: 30px; background: white; box-shadow:
+0 20px 50px rgba(0,0,0,.1); border-top:
+7px solid var(--vermelho);
+        }
+        .instituto-icon { font-size: 55px; margin-bottom: 12px;
+        }
+        .instituto-box > span { color:
+var(--vermelho); font-size: 12px; letter-spacing: 3px; font-weight: 900;
+        }
+        .instituto-box h2 { color:
+var(--azul); font-size: 30px; margin:
+10px 0 18px;
+        }
+        .instituto-box p { color:
+var(--texto-claro);
+        }
+        /* ==============================
+           RODAPÉ
+        ============================== */
+        footer { background:
+linear-gradient( 135deg, #020c24, #073b8c ); color: white; text-align: center; padding:
+50px 20px;
+        }
+        .footer-logo { font-size: 40px; margin-bottom: 12px;
+        }
+        footer h3 { font-size: 22px;
+        }
+        footer p { color:
+rgba(255,255,255,.7);
+        }
+        .linha { width: 220px; height: 3px; margin:
+22px auto; border-radius: 5px; background:
+linear-gradient( 90deg, var(--vermelho), var(--amarelo), var(--azul-claro) );
+        }
+        .copyright { font-size: 12px;
+        }
+        /* ==============================
+           RESPONSIVIDADE
+        ============================== */
+        @media(max-width:1050px) {
+            .cards, .aprendizado-grid { grid-template-columns:
+repeat(2,1fr);
+            }
+            .galeria-grid { grid-template-columns:
+repeat(2,1fr);
+            }
+        }
+        @media(max-width:850px) {
+            .navbar { flex-direction: column;
+            }
+            .sobre-grid, .mural-grid, .canada-grid { grid-template-columns: 1fr;
+            }
+            .foto.grande { grid-column: span 1;
+            }
+        }
+        @media(max-width:600px) {
+            section { padding:
+70px 15px;
+            }
+            .menu { gap: 12px;
+            }
+            .menu a { font-size: 12px;
+            }
+            .hero { padding-top: 160px;
+            }
+            .hero h1 { font-size: 45px;
+            }
+            .cards, .aprendizado-grid, .galeria-grid { grid-template-columns: 1fr;
+            }
+            .foto.grande { grid-column: span 1;
+            }
+            .foto-principal img { height: 400px;
+            }
+            .destaques { flex-direction: column;
+            }
+            /* TIMELINE MOBILE */
+            .timeline::before { left: 20px;
+            }
+            .timeline-item, .timeline-item:nth-child(even), .timeline-item:nth-child(odd) { width: 100%; left: 0; text-align: left; padding-left: 65px; padding-right: 0;
+            }
+            .timeline-item:nth-child(odd)
+            .timeline-icon, .timeline-item:nth-child(even)
+            .timeline-icon { left: -5px; right: auto;
+            }
+            .timeline-item:nth-child(even)
+            .timeline-content { border-right: 0; border-left:
+5px solid var(--vermelho);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- =====================================================
+         MENU
+    ====================================================== -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <span>MV</span>
+                Minha Jornada
+            </div>
+            <ul class="menu">
+                <li>
+                    <a href="#inicio">Início</a>
+                </li>
+                <li>
+                    <a href="#sobre">Sobre</a>
+                </li>
+                <li>
+                    <a href="#experiencia">Experiência</a>
+                </li>
+                <li>
+                    <a href="#canada">Canadá</a>
+                </li>
+                <li>
+                    <a href="#galeria">Galeria</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="flags">🇧🇷 ✈️ 🇨🇦</div>
+            <span class="tag">GANHANDO O MUNDO</span>
+            <h1>
+                Maria Vitória<br>
+                <span>Silveira Soares</span>
+            </h1>
+            <h2>Minha experiência no Canadá</h2>
+            <p>Uma jornada de descobertas, amizades, desafios, cultura e aprendizados que ultrapassou fronteiras.</p>
+            <a href="#sobre" class="btn">Conheça minha história</a>
+        </div>
+    </section>
+    <!-- =====================================================
+         SOBRE
+    ====================================================== -->
+    <section class="sobre" id="sobre">
+        <div class="container">
+            <div class="titulo">
+                <span>MINHA HISTÓRIA</span>
+                <h2>Uma experiência que mudou minha visão de mundo</h2>
+                <p>Uma oportunidade de aprender, conhecer e viver novas experiências.</p>
+            </div>
+            <div class="sobre-grid">
+                <div class="foto-principal">
+                    <img src="foto (1).jpg" alt="Experiência internacional no Canadá">
+                    <div class="foto-legenda">Ganhando o Mundo • Canadá</div>
+                </div>
+                <div class="sobre-texto">
+                    <h3>Do Instituto de Educação para o mundo</h3>
+                    <p>
+                        Meu nome é
+                        <strong>Maria Vitória Silveira Soares</strong>
+                        e sou estudante do
+                        <strong>Instituto de Educação Doutor Caetano Munhoz da Rocha</strong>.
+                    </p>
+                    <p>
+                        Por meio do programa
+                        <strong>Ganhando o Mundo</strong>,
+                        tive a oportunidade de vivenciar
+                        uma experiência internacional
+                        no Canadá.
+                    </p>
+                    <p>Durante essa jornada, pude conhecer novos lugares, conviver com estudantes de diferentes origens, experimentar atividades diferentes e observar aspectos da cultura canadense.</p>
+                    <p>A experiência também possibilitou ampliar minha autonomia, desenvolver novas habilidades e construir memórias que fazem parte da minha trajetória.</p>
+                    <div class="destaques">
+                        <div>
+                            <strong>🇨🇦</strong>
+                            Canadá
+                        </div>
+                        <div>
+                            <strong>🎓</strong>
+                            Educação
+                        </div>
+                        <div>
+                            <strong>🤝</strong>
+                            Amizades
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =====================================================
+         GANHANDO O MUNDO
+    ====================================================== -->
+    <section class="programa">
+        <div class="container">
+            <div class="titulo claro">
+                <span>UMA OPORTUNIDADE ÚNICA</span>
+                <h2>Ganhando o Mundo</h2>
+                <p>Educação que cria oportunidades para conhecer o mundo.</p>
+            </div>
+            <div class="cards">
+                <div class="card">
+                    <div class="icone">🌎</div>
+                    <h3>Experiência Internacional</h3>
+                    <p>Conhecer um novo país e vivenciar uma realidade diferente.</p>
+                </div>
+                <div class="card">
+                    <div class="icone">📚</div>
+                    <h3>Aprendizado</h3>
+                    <p>Aprender dentro e fora da escola por meio de novas experiências.</p>
+                </div>
+                <div class="card">
+                    <div class="icone">🗣️</div>
+                    <h3>Idioma</h3>
+                    <p>Praticar a comunicação em diferentes situações do cotidiano.</p>
+                </div>
+                <div class="card">
+                    <div class="icone">🤝</div>
+                    <h3>Amizades</h3>
+                    <p>Construir vínculos e compartilhar experiências com outros estudantes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =====================================================
+         EXPERIÊNCIAS
+    ====================================================== -->
+    <section class="experiencia" id="experiencia">
+        <div class="container">
+            <div class="titulo">
+                <span>MINHA JORNADA</span>
+                <h2>Vivências e experiências</h2>
+                <p>Alguns momentos que marcaram essa experiência internacional.</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon">✈️</div>
+                    <div class="timeline-content">
+                        <h3>A viagem</h3>
+                        <p>O início de uma experiência especial, marcada pela expectativa de conhecer um novo país e viver situações diferentes da rotina escolar no Brasil.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">🏫</div>
+                    <div class="timeline-content">
+                        <h3>Experiência escolar</h3>
+                        <p>A oportunidade de vivenciar um ambiente educacional diferente e compartilhar momentos de aprendizagem com estudantes de diferentes lugares.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">🏔️</div>
+                    <div class="timeline-content">
+                        <h3>Natureza canadense</h3>
+                        <p>Os lagos, as montanhas, a neve e as paisagens naturais fizeram parte de momentos marcantes durante a experiência.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">🎿</div>
+                    <div class="timeline-content">
+                        <h3>Atividades de inverno</h3>
+                        <p>O contato com a neve e as atividades de inverno proporcionou experiências diferentes das vivenciadas no cotidiano brasileiro.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">🤝</div>
+                    <div class="timeline-content">
+                        <h3>Novas amizades</h3>
+                        <p>A convivência com outros estudantes possibilitou compartilhar culturas, histórias e momentos especiais.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">🌎</div>
+                    <div class="timeline-content">
+                        <h3>Uma nova visão de mundo</h3>
+                        <p>A experiência permitiu olhar para a própria realidade com novas perspectivas e valorizar ainda mais as oportunidades proporcionadas pela educação.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =====================================================
+         CANADÁ
+    ====================================================== -->
+    <section class="canada" id="canada">
+        <div class="container">
+            <div class="titulo claro">
+                <span>DESCOBERTAS</span>
+                <h2>O Canadá pelos meus olhos</h2>
+                <p>Uma experiência marcada por cultura, natureza e convivência.</p>
+            </div>
+            <div class="canada-grid">
+                <div class="canada-card">
+                    <span>01</span>
+                    <h3>🏔️ Paisagens</h3>
+                    <p>Os lagos e as montanhas canadenses proporcionaram momentos de contato com uma paisagem completamente diferente da realidade brasileira.</p>
+                </div>
+                <div class="canada-card">
+                    <span>02</span>
+                    <h3>❄️ Neve</h3>
+                    <p>A experiência com a neve e as atividades de inverno foi uma das vivências marcantes da viagem.</p>
+                </div>
+                <div class="canada-card">
+                    <span>03</span>
+                    <h3>🎭 Cultura</h3>
+                    <p>Conhecer elementos culturais e artísticos presentes no cotidiano canadense ampliou a percepção sobre diversidade cultural.</p>
+                </div>
+                <div class="canada-card">
+                    <span>04</span>
+                    <h3>🌎 Diversidade</h3>
+                    <p>Conviver com estudantes de diferentes origens mostrou a importância do respeito, da troca e da convivência.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =====================================================
+         MURAL
+    ====================================================== -->
+    <section class="mural">
+        <div class="container">
+            <div class="mural-grid">
+                <img src="foto (2).jpg" alt="Mural coletivo sobre a experiência internacional">
+                <div class="mural-text">
+                    <h3>Uma experiência para guardar</h3>
+                    <p>As fotografias, registros e produções realizadas durante a experiência ajudam a preservar as memórias dessa jornada.</p>
+                    <p>O mural reúne diferentes momentos vividos pelos estudantes e representa a diversidade de experiências compartilhadas.</p>
+                    <a href="#galeria" class="btn">Ver galeria</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =====================================================
+         APRENDIZADOS
+    ====================================================== -->
+    <section class="aprendizados">
+        <div class="container">
+            <div class="titulo">
+                <span>O QUE FICOU</span>
+                <h2>O que aprendi com essa experiência</h2>
+            </div>
+            <div class="aprendizado-grid">
+                <div class="aprendizado">
+                    <div class="numero">01</div>
+                    <h3>Autonomia</h3>
+                    <p>Aprender a lidar com situações novas e tomar decisões com mais segurança.</p>
+                </div>
+                <div class="aprendizado">
+                    <div class="numero">02</div>
+                    <h3>Comunicação</h3>
+                    <p>Utilizar a comunicação em diferentes situações e ampliar a confiança.</p>
+                </div>
+                <div class="aprendizado">
+                    <div class="numero">03</div>
+                    <h3>Respeito</h3>
+                    <p>Valorizar diferentes culturas, histórias e formas de viver.</p>
+                </div>
+                <div class="aprendizado">
+                    <div class="numero">04</div>
+                    <h3>Confiança</h3>
+                    <p>Perceber que novos desafios podem se transformar em oportunidades.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =====================================================
+        GALERIA
+    ====================================================== -->
+    <section class="galeria" id="galeria">
+        <div class="container">
+            <div class="titulo">
+                <span>MEMÓRIAS</span>
+                <h2>Galeria da experiência</h2>
+                <p>Alguns registros dessa jornada pelo Canadá.</p>
+            </div>
+            <div class="galeria-grid">
+                <!-- FOTO 1 -->
+                <div class="foto grande">
+                    <img src="foto (3).jpg" alt="Grupo de estudantes no Canadá">
+                    <div class="overlay">🇧🇷🇨🇦 Uma experiência internacional</div>
+                </div>
+                <!-- FOTO 2 -->
+                <div class="foto">
+                    <img src="foto (7).jpg" alt="Lago e montanhas no Canadá">
+                    <div class="overlay">🏔️ Paisagens canadenses</div>
+                </div>
+                <!-- FOTO 3 -->
+                <div class="foto">
+                    <img src="foto (6).jpg" alt="Estudantes junto a um lago">
+                    <div class="overlay">🤝 Momentos de amizade</div>
+                </div>
+                <!-- FOTO 4 -->
+                <div class="foto">
+                    <img src="foto (5).jpg" alt="Mural da experiência internacional">
+                    <div class="overlay">🎨 Registro da experiência</div>
+                </div>
+                <!-- FOTO 5 -->
+                <div class="foto">
+                    <img src="foto (4).jpg" alt="Grupo de estudantes próximo ao lago">
+                    <div class="overlay">🌎 Vivências compartilhadas</div>
+                </div>
+                <!-- FOTO 6 -->
+                <div class="foto">
+                    <img src="foto (9).jpg" alt="Artes e objetos culturais no Canadá">
+                    <div class="overlay">🎭 Cultura canadense</div>
+                </div>
+                <!-- FOTO 7 -->
+                <div class="foto">
+                    <img src="foto (10).jpg" alt="Estudantes em atividade de inverno">
+                    <div class="overlay">🎿 Experiência na neve</div>
+                </div>
+                <!-- FOTO 8 -->
+                <div class="foto">
+                    <img src="foto (8).jpg" alt="Bandeiras do Brasil e Canadá na neve">
+                    <div class="overlay">🇧🇷🇨🇦 Brasil e Canadá</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =====================================================
+         DEPOIMENTO
+    ====================================================== -->
+    <section class="depoimento">
+        <div class="container">
+            <div class="aspas">“</div>
+            <blockquote>A experiência no Canadá me mostrou que aprender também significa conhecer pessoas, culturas e realidades diferentes.</blockquote>
+            <p>Maria Vitória Silveira Soares</p>
+        </div>
+    </section>
+    <!-- =====================================================
+         INSTITUTO
+    ====================================================== -->
+    <section class="instituto">
+        <div class="container">
+            <div class="instituto-box">
+                <div class="instituto-icon">🎓</div>
+                <span>INSTITUTO DE EDUCAÇÃO</span>
+                <h2>Doutor Caetano Munhoz da Rocha</h2>
+                <p>
+                    Este espaço registra a experiência
+                    internacional de
+                    <strong>Maria Vitória Silveira Soares</strong>,
+                    estudante da instituição, por meio
+                    do programa
+                    <strong>Ganhando o Mundo</strong>.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- =====================================================
+        RODAPÉ
+    ====================================================== -->
+    <footer>
+        <div class="footer-logo">🇧🇷 ✈️ 🇨🇦</div>
+        <h3>Maria Vitória Silveira Soares</h3>
+        <p>Minha jornada pelo Ganhando o Mundo</p>
+        <div class="linha"></div>
+        <p class="copyright">Instituto de Educação Doutor Caetano Munhoz da Rocha</p>
+        <p class="copyright">© 2026</p>
+    </footer>
+</body>
+</html>
+
